@@ -1,5 +1,8 @@
 # Enigma2Webif
 
+<img src="https://raw.githubusercontent.com/Belfagor2005/Enigma2Webif/main/Screen/feature_graphic.png" height="380"/>
+
+
 > Android app to control your Enigma2 satellite receiver remotely — a modern mobile client for OpenWebif.
 
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Android%20TV-green)
