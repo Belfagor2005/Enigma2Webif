@@ -8,7 +8,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Android%20TV-green)
 ![Framework](https://img.shields.io/badge/.NET%20MAUI-10.0-blueviolet)
 ![License](https://img.shields.io/badge/License-GPLv3-blue)
-![Version](https://img.shields.io/badge/Version-1.8.7-orange)
+![Version](https://img.shields.io/badge/Version-1.8.8-orange)
 
 <p align="center">
   <a href="https://ko-fi.com/lululla">
@@ -29,18 +29,13 @@ Control your Enigma2 decoder (Uclan, Vu+, Zgemma, Octagon, Dreambox, and many mo
 
 ---
 
-## 🆕 What's new in v1.8.7
+## 🆕 What's new in v1.8.8
 
-- 📸 **Screenshot page rebuilt**: choose what to capture (**All / Video only / OSD only**), the format (**JPG or PNG**) and the width, turn on **auto refresh** (every 2–60 s, it stops when you leave the page), and **save every capture** if you want.
-- 🖼️ **Saved in the Gallery** (`Pictures/Enigma2Webif`, no permission needed on Android 10+) with the **channel name in the file name**; **Share**, **Copy** to the clipboard, **OpenWebif** and a **Gallery** button that opens the latest capture.
-- 🎛️ **Full remote under the preview**: press a key and the picture refreshes by itself — handy for menus that live only on the TV screen.
-- 🔴 **One Record / Stop button in Live TV**: red "Record", orange "Stop recording" while the channel is being recorded. Stop now ends the recording of the channel you are watching.
-- ⚙️ **Settings reordered**: box profile, remote access and webhook first, with **Save** and **Test connection** right below.
-- 📖 **Guide** updated (Screenshot, Live TV) in all 5 languages.
-- 🧰 **Diagnostics**: errors that used to be ignored silently are now written to the debug log.
-- 📜 The project is released under the **GPL-3.0** license.
+- 🔊 **Sound stays on**: some boxes mute their own audio when a stream starts or stops (Home mini player, Live TV). The app now checks the mute state first and **gives the sound back** if the box was not muted before; a box you muted yourself stays muted.
+- 📺 **Tap the current channel in Live TV to open its EPG**, and the **Subservices** button works again (list of subservices, tap to switch).
+- ⚡ **Faster player start**: the notification permission is no longer asked while the stream is opening (the system dialog used to pause the app and could cause a *source error*). It is now asked once on the Home page.
 
-Highlights of **v1.8.6** (voice control, widgets, background downloads, remote access, Plugin Run) are listed in the full feature list below.
+Highlights of **v1.8.7** (Screenshot page rebuilt, one Record / Stop button in Live TV, reordered Settings) and **v1.8.6** (voice control, widgets, background downloads, remote access, Plugin Run) are listed in the full feature list below.
 
 See the full list in the [Releases](../../releases) page.
 
@@ -76,9 +71,11 @@ Pages: *timers, recordings, settings, guide, remote, TV guide (EPG grid), signal
 **Screenshot** — open *Screenshot*, pick *OSD* and *PNG*, press **Capture**: you get the box menu exactly as it is on the TV. **Save** puts it in the Gallery as `2026-11-24_21-30-00_Rai 1.png`. Turn on *Auto refresh* (5 s) and open **Full remote** to move through a menu on the box and watch the picture follow your keys.
 
 **Recording from Live TV** — on Rai 1 HD press **Record**: the button turns orange and reads *Stop recording*. Press it again to stop; a recording running on another channel is not touched.
+
+**EPG from Live TV** — while you watch, tap the current channel card to open the programme guide of that channel; on a multistream channel press **Subservices** and pick another feed.
 ---
 
-## ✨ EVERYTHING THE APP CAN DO (v1.8.7)
+## ✨ EVERYTHING THE APP CAN DO (v1.8.8)
 
 Here is the complete list of the features included in Enigma2Webif:
 
@@ -118,7 +115,9 @@ Here is the complete list of the features included in Enigma2Webif:
 - **Media Engine (Shiny)**: **Shiny.Maui.Controls.MediaElement** for rock-solid stability and PiP support.
 - **True Picture-in-Picture (PiP)**: The video player enters PiP mode showing the actual TV stream in a floating window.
 - **Built-in Video Player**: Watch TV directly in the app with transcoding profiles (Low is the default for immediate compatibility).
-- **One-button recording** *(new)*: in Live TV a single **Record / Stop recording** button, red or orange depending on whether the channel is being recorded.
+- **One-button recording**: in Live TV a single **Record / Stop recording** button, red or orange depending on whether the channel is being recorded.
+- **EPG and Subservices from Live TV** *(new)*: tap the current channel card to open its programme guide; the Subservices button lists the alternative feeds and switches to the one you choose.
+- **Sound guard** *(new)*: if the box mutes its own audio when a stream starts or stops, the app restores it (a box you muted yourself is left alone).
 - **Robust streaming**: before opening the player the app checks that the stream really delivers data; if the transcoder refuses, it **falls back to the box direct stream**; if it fails, a **Retry** button appears. Errors during playback are recovered the same way. Only one stream is opened at a time (one tuner, one encoder).
 - **Home Mini Player**: A small video widget on the Home screen to keep an eye on the current channel while browsing the app.
 - **Listen Mode (Headphones)**: Route the TV audio to your phone's headphones (or Bluetooth) without disturbing the others in the room.
@@ -152,7 +151,7 @@ Here is the complete list of the features included in Enigma2Webif:
 - **FTP Client**: browse the box file system with **symbolic links**, view and **edit text files** (an automatic `.bak` copy is written before saving), **rename, move (also across disks), delete, download to the phone, properties**, **new folder**, **upload**, **multi-select**. System folders are protected and risky deletions ask for a second confirmation.
 - **Telnet Client**: Auto-login terminal with quick command buttons (reboot, df -h, free, etc.).
 - **Softcam Integration**: Quick access to open OSCam and CCcam web interfaces (with editable ports).
-- **Screenshot Tool** *(rebuilt)*: capture your TV screen (All / Video / OSD, JPG / PNG, Native/UHD/WQHD), **auto refresh** every 2–60 s, **save to the Gallery** (`Pictures/Enigma2Webif`, optionally every capture), channel name in the file name, **share**, **copy to the clipboard**, open **OpenWebif**, open the **Gallery**, status line (resolution, size, time) and the **full remote under the preview**.
+- **Screenshot Tool**: capture your TV screen (All / Video / OSD, JPG / PNG, Native/UHD/WQHD), **auto refresh** every 2–60 s, **save to the Gallery** (`Pictures/Enigma2Webif`, optionally every capture), channel name in the file name, **share**, **copy to the clipboard**, open **OpenWebif**, open the **Gallery**, status line (resolution, size, time) and the **full remote under the preview**.
 - **System Info / Box Info**: PIDs, satellites, tuner status, firmware, kernel, CPU, RAM, network and HDD, with a **picture of your box**.
 
 ### ⏰ Timers
@@ -160,7 +159,7 @@ Here is the complete list of the features included in Enigma2Webif:
 - **Manual and EPG Timer Creation** with folder and advanced options (Just Play, Always Zap, PiP Zap); duplicate prevention.
 - **Overlap warning**: when a new recording overlaps other timers (on a different channel) the confirmation lists them (max. 3 + "and N more") and you decide. Works from the EPG, the EPG grid, the event details and Now on TV.
 - **NowOnTv Quick Actions**: Zap, Record Now, Timer for Next, Open EPG on every card.
-- **Timer Notifications**: Push notifications 2 minutes before a timer starts and 1 minute before it ends/fails.
+- **Timer Notifications**: Push notifications 2 minutes before a timer starts and 1 minute before it ends/fails. The notification permission is requested once, on the Home page.
 - **Calendar reminders**: add any timer or program to your phone calendar (📅). The calendar app opens with the event pre-filled — no permission needed, you confirm.
 
 ### 📱 Integrations & UI
