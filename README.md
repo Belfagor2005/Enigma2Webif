@@ -8,7 +8,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Android%20TV-green)
 ![Framework](https://img.shields.io/badge/.NET%20MAUI-10.0-blueviolet)
 ![License](https://img.shields.io/badge/License-GPLv3-blue)
-![Version](https://img.shields.io/badge/Version-1.8.8-orange)
+![Version](https://img.shields.io/badge/Version-1.8.9-orange)
 
 <p align="center">
   <a href="https://ko-fi.com/lululla">
@@ -29,13 +29,12 @@ Control your Enigma2 decoder (Uclan, Vu+, Zgemma, Octagon, Dreambox, and many mo
 
 ---
 
-## 🆕 What's new in v1.8.8
+## 🆕 What's new in v1.8.9
 
-- 🔊 **Sound stays on**: some boxes mute their own audio when a stream starts or stops (Home mini player, Live TV). The app now checks the mute state first and **gives the sound back** if the box was not muted before; a box you muted yourself stays muted.
-- 📺 **Tap the current channel in Live TV to open its EPG**, and the **Subservices** button works again (list of subservices, tap to switch).
-- ⚡ **Faster player start**: the notification permission is no longer asked while the stream is opening (the system dialog used to pause the app and could cause a *source error*). It is now asked once on the Home page.
+- 🔈 **Choose the stream audio**: in **Live TV**, under *Streaming Quality*, the new **Streaming Audio** list (Auto / AAC / MP3 / AC3). The choice is saved and also used by the Home mini player: if a channel plays without sound, try another codec.
+- 🔈 The transcoded stream now asks the box for **AAC audio** by default, like the OpenWebif stream button does.
 
-Highlights of **v1.8.7** (Screenshot page rebuilt, one Record / Stop button in Live TV, reordered Settings) and **v1.8.6** (voice control, widgets, background downloads, remote access, Plugin Run) are listed in the full feature list below.
+Highlights of **v1.8.8** (sound restored on the box, EPG and Subservices from Live TV, faster player start), **v1.8.7** (Screenshot page rebuilt, one Record / Stop button in Live TV, reordered Settings) and **v1.8.6** (voice control, widgets, background downloads, remote access, Plugin Run) are listed in the full feature list below.
 
 See the full list in the [Releases](../../releases) page.
 
@@ -75,7 +74,7 @@ Pages: *timers, recordings, settings, guide, remote, TV guide (EPG grid), signal
 **EPG from Live TV** — while you watch, tap the current channel card to open the programme guide of that channel; on a multistream channel press **Subservices** and pick another feed.
 ---
 
-## ✨ EVERYTHING THE APP CAN DO (v1.8.8)
+## ✨ EVERYTHING THE APP CAN DO (v1.8.9)
 
 Here is the complete list of the features included in Enigma2Webif:
 
@@ -115,6 +114,7 @@ Here is the complete list of the features included in Enigma2Webif:
 - **Media Engine (Shiny)**: **Shiny.Maui.Controls.MediaElement** for rock-solid stability and PiP support.
 - **True Picture-in-Picture (PiP)**: The video player enters PiP mode showing the actual TV stream in a floating window.
 - **Built-in Video Player**: Watch TV directly in the app with transcoding profiles (Low is the default for immediate compatibility).
+- **Streaming Audio choice** (new): Auto / AAC / MP3 / AC3 next to the video quality in Live TV, saved and shared with the Home mini player.
 - **One-button recording**: in Live TV a single **Record / Stop recording** button, red or orange depending on whether the channel is being recorded.
 - **EPG and Subservices from Live TV** *(new)*: tap the current channel card to open its programme guide; the Subservices button lists the alternative feeds and switches to the one you choose.
 - **Sound guard** *(new)*: if the box mutes its own audio when a stream starts or stops, the app restores it (a box you muted yourself is left alone).
@@ -292,6 +292,11 @@ If you find this app useful, consider supporting the development:
 ## 📜 License
 
 GNU General Public License v3.0 — Copyright (C) 2026 Lululla. See the [LICENSE](LICENSE) file.
+
+---
+
+*Made with ❤️ for the Enigma2 community*
+
 
 ---
 
